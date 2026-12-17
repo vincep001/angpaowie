@@ -1,19 +1,17 @@
-# Private credentials
 .env
 .env.*
 !.env.example
 .dev.vars
 
-# Dependencies
+
 node_modules/
 
-# Local development
+
 .vscode/
 .wrangler/
 
-# Private test images
 test-uploads/
 
-# System files
+
 .DS_Store
 Thumbs.db
