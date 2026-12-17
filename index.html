@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ANGPAO-WIE</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&family=Montserrat+Subrayada:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+    
+    <header class="navbar">
+        <a href="index.html" class="logo">ANGPAO-WIE</a>
+
+        <button class="guide-btn" id="guideBtn">
+            Guide ⓘ
+        </button>
+    </header>
+
+    
+    <div class="coin-background" aria-hidden="true">
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+    </div>
+
+    
+    <main class="homepage" id="homepage">
+
+        <img src="img-src/angpao img.png"
+             alt="Christmas Angpao"
+             class="hero-angpao">
+
+        <h1>NAMAMASKO PO!</h1>
+
+        <p class="hero-description">
+            A little angpao with a big surprise.
+        </p>
+
+        <button class="create-btn" id="createBtn">
+            Create an Angpao
+        </button>
+
+        <p class="hero-tagline">
+            Create. Share. Paldo.
+        </p>
+
+    </main>
+
+    <!-- ANGPAO overlay -->
+
+<dialog class="create-overlay" id="createOverlay">
+
+    <div class="create-modal">
+
+        <button type="button" class="close-btn" id="closeOverlay"
+                aria-label="Close creation form">
+            &times;
+        </button>
+
+        <h2>Create Your Angpao</h2>
+
+        <form id="angpaoForm">
+
+            <!-- Short message -->
+
+            <label for="messageInput">
+                Christmas Message
+            </label>
+
+            <div class="message-container">
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Write your short Christmas message..."
+                    maxlength="250"
+                    required
+                ></textarea>
+
+                <span class="character-count" id="charCount">
+                    0 / 250
+                </span>
+
+            </div>
+
+            <!-- Image Upload -->
+
+            <label for="imageInput">
+                Add QR Code Photo
+            </label>
+
+            <div class="upload-area" id="uploadArea">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                >
+
+                <button type="button" id="uploadBtn"
+                        class="upload-btn">
+
+                    <span class="upload-icon">+</span>
+
+                    <strong>Upload or paste an image</strong>
+
+                    <small>PNG, JPG, WEBP | Max 2 MB</small>
+
+                </button>
+
+                <img id="imagePreview"
+                     class="image-preview"
+                     alt="Uploaded image preview"
+                     hidden>
+
+                <button type="button"
+                        class="remove-image-btn"
+                        id="removeImageBtn"
+                        hidden>
+                    Remove Image
+                </button>
+
+            </div>
+
+            <p class="privacy-note">
+                Anyone with your shared link can view
+                your image and message.
+            </p>
+
+            <p class="form-status" id="formStatus"
+               role="status"></p>
+
+            <!-- Submit Button -->
+
+            <button type="submit" class="submit-angpao-btn">
+                Create Your Angpao
+            </button>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+    
+    <script src="js/main.js"></script>
+    <script src="js/create.js"></script>
+
+</body>
+</html>

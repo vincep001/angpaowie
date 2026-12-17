@@ -1,0 +1,546 @@
+:root {
+    --primary-red: #FF433C;
+    --deep-red: #B91C2C;
+    --gold: #FFD970;
+    --cream: #FFF4DF;
+    --maroon: #650D1B;
+    --button-stroke: #EBF6E8;
+
+
+    --font-logo: 'Montserrat Subrayada', sans-serif;
+    --font-heading: 'Bricolage Grotesque', sans-serif;
+    --font-body: 'Nunito Sans', sans-serif;
+    --font-overlay: 'Montserrat', sans-serif;
+}
+
+
+
+
+/* Global Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--primary-red);
+    color: var(--cream);
+    font-family: var(--font-body);
+
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+}
+
+
+
+
+
+/* Nav bar */
+
+
+.navbar {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background-color: var(--cream);
+    padding: 18px 48px;
+}
+
+.logo {
+    font-family: var(--font-logo);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--maroon);
+}
+
+.guide-btn {
+    background: transparent;
+    border: none;
+
+    color: var(--maroon);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.guide-btn:hover {
+    text-decoration: underline;
+}
+
+
+/* HOMEPAGE */
+
+
+.homepage {
+    position: relative;
+    z-index: 2;
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.hero-angpao {
+    width: 130px;
+    height: 180px;
+    object-fit: contain;
+
+    margin-bottom: 24px;
+}
+
+.homepage h1 {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+
+    margin-bottom: 12px;
+}
+
+.hero-description {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 32px;
+}
+
+.hero-tagline {
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 24px;
+}
+
+
+/* BUTTONS */
+
+.create-btn {
+    width: 280px;
+    max-width: 100%;
+    min-height: 60px;
+
+    background-color: var(--gold);
+    color: var(--maroon);
+
+    border: 2px solid var(--button-stroke);
+    border-radius: 16px;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    box-shadow: 0 6px 0 var(--deep-red);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--deep-red);
+}
+
+.create-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--deep-red);
+}
+
+/* COINS */
+
+
+
+
+.coin-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.coin {
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    background-image: url("../img-src/coins.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+ /* Positioning ng each coins */
+
+.coin:nth-child(1) {
+    top: 18%;
+    left: 8%;
+}
+
+.coin:nth-child(2) {
+    top: 30%;
+    left: 25%;
+}
+
+.coin:nth-child(3) {
+    top: 65%;
+    left: 12%;
+}
+
+.coin:nth-child(4) {
+    top: 85%;
+    left: 27%;
+}
+
+.coin:nth-child(5) {
+    top: 15%;
+    left: 75%;
+}
+
+.coin:nth-child(6) {
+    top: 32%;
+    left: 90%;
+}
+
+.coin:nth-child(7) {
+    top: 67%;
+    left: 82%;
+}
+
+.coin:nth-child(8) {
+    top: 88%;
+    left: 92%;
+}
+
+.coin:nth-child(9) {
+    top: 48%;
+    left: 5%;
+}
+
+.coin:nth-child(10) {
+    top: 92%;
+    left: 52%;
+}
+
+
+
+/* MOBILE RESPONSIVE */
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .guide-btn {
+        font-size: 14px;
+    }
+
+    .homepage {
+        padding: 30px 20px;
+    }
+
+    .hero-angpao {
+        width: 100px;
+        height: 145px;
+    }
+
+    .homepage h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-tagline {
+        font-size: 14px;
+    }
+
+    .create-btn {
+        width: 250px;
+        font-size: 18px;
+    }
+
+    .coin {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+
+/* ANGPAO overlay */
+.create-overlay {
+    width: min(500px, 92%);
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 0;
+
+    background-color: var(--gold);
+    color: var(--maroon);
+
+    border: 2px solid var(--button-stroke);
+    border-radius: 24px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    overflow-y: auto;
+}
+
+
+/* Blurred Background */
+
+.create-overlay::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+
+/* Modal Content */
+
+.create-modal {
+    position: relative;
+    padding: 32px;
+}
+
+.create-modal,
+.create-modal h2,
+.create-modal button,
+.create-modal textarea {
+    font-family: var(--font-overlay);
+}
+
+.create-modal h2 {
+    font-size: 26px;
+    font-weight: 700;
+
+    text-align: center;
+    margin: 12px 0 28px;
+}
+
+
+/* Close Button */
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+
+    background: none;
+    border: none;
+
+    color: var(--maroon);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    opacity: 0.65;
+}
+
+
+/* Form Layout */
+
+#angpaoForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#angpaoForm label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* Message Input */
+
+.message-container {
+    position: relative;
+
+    background-color: var(--cream);
+    border-radius: 12px;
+
+    margin-bottom: 8px;
+}
+
+#messageInput {
+    display: block;
+
+    width: 100%;
+    min-height: 140px;
+
+    padding: 16px 16px 35px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--maroon);
+
+    font-size: 14px;
+    resize: none;
+}
+
+.character-count {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+
+/* Image Upload Area */
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 140px;
+    padding: 16px;
+    gap: 10px;
+
+    background-color: var(--cream);
+
+    border: 2px dashed var(--maroon);
+    border-radius: 12px;
+}
+
+.upload-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    background: transparent;
+    border: none;
+
+    color: var(--maroon);
+}
+
+.upload-icon {
+    font-size: 32px;
+}
+
+.upload-btn strong {
+    font-size: 13px;
+}
+
+.upload-btn small {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+
+/* Image Preview */
+
+.image-preview {
+    width: 100%;
+    height: 180px;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.remove-image-btn {
+    background: none;
+    border: none;
+
+    color: var(--deep-red);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.create-modal [hidden] {
+    display: none;
+}
+
+
+/* Supporting Text */
+
+.privacy-note,
+.form-status {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+
+/* Submit Button */
+
+.submit-angpao-btn {
+    width: 100%;
+    min-height: 50px;
+
+    background-color: var(--deep-red);
+    color: var(--cream);
+
+    border: none;
+    border-radius: 50px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-top: 6px;
+
+    transition: background-color 0.2s;
+}
+
+.submit-angpao-btn:hover {
+    background-color: var(--maroon);
+}
+
+
+/* Mobile Overlay */
+
+@media (max-width: 600px) {
+
+    .create-modal {
+        padding: 24px 20px;
+    }
+
+    .create-modal h2 {
+        font-size: 22px;
+    }
+
+    #messageInput {
+        min-height: 120px;
+    }
+
+    .submit-angpao-btn {
+        font-size: 14px;
+    }
+}
