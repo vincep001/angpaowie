@@ -13,8 +13,8 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&family=Montserrat+Subrayada:wght@400;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/animations.css">
 </head>
 
 <body>
@@ -162,9 +162,37 @@
 </dialog>
 
 
+
+
+<!--LOADING PART-->
+
+<dialog id="loadingOverlay"
+        class="create-overlay loading-overlay"
+        aria-labelledby="loadingTitle">
+
+    <img src="img-src/angpao img.png"
+        alt="Loading angpao"
+        class="loading-angpao">
+
+    <h2 id="loadingTitle">Creating your angpao...</h2>
+
+    <div class="loading-bar"
+        role="progressbar"
+        aria-labelledby="loadingTitle">
+        <div class="loading-progress"></div>
+    </div>
+
+    <p>Preparing your little surprise.</p>
+
+</dialog>
+
+
+
+
+
     
-    <script src="js/main.js"></script>
-    <script src="js/create.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/create.js"></script>
 
 </body>
 </html>
