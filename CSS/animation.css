@@ -39,3 +39,67 @@
         animation: none;
     }
 }
+
+
+
+
+
+/* opening animation sa recipient part */
+
+.opening-stage.shaking .open-angpao img {
+    animation: shakeAngpao 0.65s ease-in-out;
+}
+
+@keyframes shakeAngpao {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    20%, 60% {
+        transform: rotate(-12deg);
+    }
+
+    40%, 80% {
+        transform: rotate(12deg);
+    }
+}
+
+
+/* kaboom */
+
+.opening-stage.bursting .open-angpao {
+    opacity: 0;
+}
+
+.opening-stage.bursting .smoke-effect {
+    animation: smokeBurst 0.5s ease-out forwards;
+}
+
+@keyframes smokeBurst {
+    0% {
+        opacity: 0;
+        transform: scale(0.45);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.45);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .opening-stage.shaking .open-angpao img,
+    .opening-stage.bursting .smoke-effect {
+        animation: none;
+    }
+
+    .card-inner {
+        transition: none;
+    }
+}

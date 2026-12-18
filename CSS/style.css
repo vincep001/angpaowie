@@ -696,3 +696,210 @@ h1, h2, h3 {
     max-width: 350px;
     overflow-wrap: anywhere;
 }
+
+
+
+
+
+
+
+
+
+
+/* Recepient page all */
+
+.recipient-body {
+    min-height: 100dvh;
+}
+
+.recipient-page {
+    position: relative;
+    z-index: 2;
+
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px 20px 84px;
+    text-align: center;
+}
+
+.opening-stage,
+.recipient-reveal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.opening-stage[hidden],
+.recipient-reveal[hidden] {
+    display: none;
+}
+
+.envelope-area {
+    position: relative;
+}
+
+.open-angpao {
+    display: block;
+    width: min(250px, 70vw);
+    height: min(360px, 55dvh);
+
+    background: none;
+    border: none;
+    padding: 0;
+
+    touch-action: manipulation;
+}
+
+.open-angpao img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#openHint,
+#cardCaption {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+
+/* smoke effetc*/
+
+.smoke-effect {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 30% 42%, var(--cream) 18%, transparent 42%),
+        radial-gradient(circle at 68% 45%, var(--cream) 18%, transparent 44%),
+        radial-gradient(circle at 50% 65%, var(--cream) 20%, transparent 46%);
+
+    filter: blur(8px);
+}
+
+
+/* reveal card*/
+
+.reveal-card {
+    display: block;
+
+    width: min(300px, 82vw);
+    height: clamp(220px, 53dvh, 400px);
+
+    perspective: 1000px;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    transition: transform 0.65s ease;
+}
+
+.reveal-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--cream);
+    color: var(--maroon);
+    padding: 14px;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    backface-visibility: hidden;
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message-title {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.christmas-message {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    overflow-y: auto;
+}
+
+.flip-card-btn {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px;
+}
+
+
+/* BOTTOM-LEFT CTA */
+
+.create-own-link {
+    position: absolute;
+    bottom: 20px;
+    left: 24px;
+
+    max-width: calc(100% - 48px);
+
+    background-color: var(--gold);
+    color: var(--maroon);
+    border: 1px solid var(--button-stroke);
+    border-radius: 50px;
+
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/*mobile response*/
+
+@media (max-width: 600px) {
+
+    .create-own-link {
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+    }
+
+    #openHint,
+    #cardCaption {
+        font-size: 16px;
+    }
+}

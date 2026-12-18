@@ -1,11 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>ANGPAO-WIE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/animation.css">
 </head>
-<body>
-    
+
+<body class="recipient-body">
+
+
+
+    <div class="coin-background" aria-hidden="true">
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+        <span class="coin"></span>
+    </div>
+
+    <main class="recipient-page">
+
+        <!-- Unopened angpao -->
+
+        <section class="opening-stage" id="openingStage">
+
+            <div class="envelope-area">
+
+                <button type="button"
+                        class="open-angpao"
+                        id="openAngpaoBtn"
+                        aria-label="Open angpao"
+                        aria-describedby="openHint">
+
+                    <img src="img-src/angpao img.png" alt="">
+
+                </button>
+
+                <div class="smoke-effect" aria-hidden="true"></div>
+
+            </div>
+
+            <p id="openHint" aria-live="polite">Tap twice to open</p>
+
+        </section>
+
+
+        <!-- magic part -->
+
+        <section class="recipient-reveal" id="recipientReveal" hidden>
+
+            <button type="button"
+                    class="reveal-card"
+                    id="flipCard"
+                    aria-label="Flip the card"
+                    aria-pressed="false">
+
+                <span class="card-inner">
+
+                    <!-- FrontCard -->
+
+                    <span class="card-face card-front" id="imageFace">
+
+                        <img src="img-src/xmasstockings.png"
+                            id="revealImage"
+                            alt="Sample Christmas image">
+
+                    </span>
+
+
+                    <!-- BackCard -->
+
+                    <span class="card-face card-back"
+                        id="messageFace"
+                        aria-hidden="true">
+
+                        <span class="message-title">
+                            Merry Christmas!
+                        </span>
+
+                        <span id="christmasMessage"
+                            class="christmas-message">
+                            Hello po! Merry Christmas and Happy New Year!
+                        </span>
+
+                    </span>
+
+                </span>
+
+            </button>
+
+
+            <p id="cardCaption" aria-live="polite">
+                Scan to send your pamasko!
+            </p>
+
+            <button type="button" class="flip-card-btn" id="flipBtn">
+                ⤾ Flip the card
+            </button>
+
+            <small>Demo image and message only</small>
+
+            <a href="index.html" class="create-own-link">
+                Want your own? Create one here →
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="JS/open.js"></script>
+
 </body>
 </html>
