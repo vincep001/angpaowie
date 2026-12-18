@@ -1,16 +1,16 @@
 /* LOADINBG ANIMATION */
 
 .loading-angpao {
-    animation: floatAngpao 1.6s ease-in-out infinite;
+    animation: floatAngpao 2.4s ease-in-out infinite;
 }
 
 @keyframes floatAngpao {
     0%, 100% {
-        transform: translateY(0) rotate(-5deg);
+        transform: translate(-4px, 0) rotate(-5deg);
     }
 
     50% {
-        transform: translateY(-8px) rotate(5deg);
+        transform: translate(4px, -8px) rotate(5deg);
     }
 }
 
