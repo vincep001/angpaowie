@@ -150,27 +150,48 @@ removeImageBtn.addEventListener("click", function () {
 
 
 
+// loading functionality
+const loadingOverlay = document.getElementById("loadingOverlay");
+
+
+loadingOverlay.addEventListener("cancel", function (event) {
+    event.preventDefault();
+});
+
+
 angpaoForm.addEventListener("submit", function (event) {
 
     event.preventDefault();
 
+    if (loadingOverlay.open) {
+        return;
+    }
+
     const message = messageInput.value.trim();
 
     if (!message) {
-        formStatus.textContent =
-            "Please write a short message.";
+        formStatus.textContent = "Please write a short message.";
         return;
     }
 
     if (!selectedImage) {
-        formStatus.textContent =
-            "Please upload an image.";
+        formStatus.textContent = "Please upload an image.";
         return;
     }
 
-    formStatus.textContent =
-        "Form validated successfully!";
+    formStatus.textContent = "";
 
-    // Backend integration will be added here.
+    createOverlay.close();
+    loadingOverlay.showModal();
+
+    setTimeout(function () {
+
+        loadingOverlay.close();
+        createOverlay.showModal();
+
+        formStatus.textContent =
+            "Loading demo complete. Nothing saved yet.";
+
+    }, 2500);
 
 });

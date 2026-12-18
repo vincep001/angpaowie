@@ -1,1 +1,41 @@
 /* LOADINBG ANIMATION */
+
+.loading-angpao {
+    animation: floatAngpao 1.6s ease-in-out infinite;
+}
+
+@keyframes floatAngpao {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+
+/*LOADING BAR */
+
+.loading-progress {
+    animation: slideGold 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes slideGold {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(150%);
+    }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-angpao,
+    .loading-progress {
+        animation: none;
+    }
+}
