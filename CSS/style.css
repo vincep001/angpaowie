@@ -649,3 +649,50 @@ h1, h2, h3 {
     background-color: var(--gold);
     border-radius: inherit;
 }
+
+/* Result page */
+
+.homepage[hidden],
+.creator-result[hidden] {
+    display: none;
+}
+
+.creator-result {
+    position: relative;
+    z-index: 2;
+
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    padding: 24px;
+    text-align: center;
+}
+
+.creator-result h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.result-angpao {
+    width: min(260px, 65vw);
+    height: min(320px, 42dvh);
+
+    object-fit: contain;
+}
+
+.creator-result p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.creator-result .copy-status {
+    font-size: 13px;
+    font-weight: 400;
+    max-width: 350px;
+    overflow-wrap: anywhere;
+}

@@ -150,6 +150,49 @@ removeImageBtn.addEventListener("click", function () {
 
 
 
+// result page
+
+const homepage = document.getElementById("homepage");
+const creatorResult = document.getElementById("creatorResult");
+const copyLinkBtn = document.getElementById("copyLinkBtn");
+const copyStatus = document.getElementById("copyStatus");
+
+let shareLink = "";
+
+function showCreatorResult(link) {
+
+    shareLink = link;
+
+    homepage.hidden = true;
+    creatorResult.hidden = false;
+
+    copyLinkBtn.focus();
+
+}
+
+
+
+
+copyLinkBtn.addEventListener("click", async function () {
+
+    if (!shareLink) return;
+
+    try {
+        await navigator.clipboard.writeText(shareLink);
+
+        copyStatus.textContent = "Demo link copied!";
+
+    } catch (error) {
+
+        copyStatus.textContent =
+            "Copy this demo link: " + shareLink;
+
+    }
+
+});
+
+
+
 // loading functionality
 const loadingOverlay = document.getElementById("loadingOverlay");
 
@@ -184,14 +227,20 @@ angpaoForm.addEventListener("submit", function (event) {
     createOverlay.close();
     loadingOverlay.showModal();
 
-    setTimeout(function () {
+    
+// Temporary lang
 
-        loadingOverlay.close();
-        createOverlay.showModal();
+setTimeout(function () {
 
-        formStatus.textContent =
-            "Loading demo complete. Nothing saved yet.";
+    const demoLink = new URL(
+        "open.html?demo=1",
+        window.location.href
+    ).href;
 
-    }, 2500);
+    loadingOverlay.close();
+    showCreatorResult(demoLink);
+
+}, 2500);
+
 
 });
