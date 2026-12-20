@@ -903,3 +903,125 @@ h1, h2, h3 {
         font-size: 16px;
     }
 }
+
+
+
+/* Guide part */
+
+.guide-overlay {
+    width: min(470px, 92%);
+    padding: 24px;
+
+    background-color: var(--cream);
+    border-color: var(--gold);
+    color: var(--maroon);
+
+    font-family: var(--font-body);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.guide-overlay h2 {
+    font-size: clamp(21px, 4vw, 27px);
+    text-align: center;
+    margin: 4px 26px 20px;
+}
+
+.guide-steps {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.guide-steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    background-color: var(--gold);
+    border-radius: 50%;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.guide-steps strong {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.guide-steps p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.guide-done-btn {
+    margin-top: 20px;
+}
+
+
+@media (max-height: 600px), (max-width: 600px) {
+
+    .guide-overlay {
+        padding: 20px;
+    }
+
+    .guide-steps {
+        gap: 10px;
+    }
+
+    .guide-steps p {
+        font-size: 13px;
+    }
+}
+
+
+/* Guide animation */
+.guide-overlay[open] {
+    animation: guideMoveIn 0.4s ease-out both;
+}
+
+@keyframes guideMoveIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+.guide-overlay[open]::backdrop {
+    animation: guideFadeIn 0.3s ease-out both;
+}
+
+@keyframes guideFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .guide-overlay[open],
+    .guide-overlay[open]::backdrop {
+        animation: none;
+    }
+}
