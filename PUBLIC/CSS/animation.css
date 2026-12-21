@@ -47,7 +47,7 @@
 /* opening animation sa recipient part */
 
 .opening-stage.shaking .open-angpao img {
-    animation: shakeAngpao 0.65s ease-in-out;
+    animation: shakeAngpao 0.8s ease-in-out;
 }
 
 @keyframes shakeAngpao {
@@ -102,4 +102,161 @@
     .card-inner {
         transition: none;
     }
+}
+
+/* 1st shake */
+
+.opening-stage.teasing .open-angpao img {
+    animation: teaseAngpao 0.5s ease-in-out;
+}
+
+@keyframes teaseAngpao {
+    0%, 100% {
+        transform: rotate(0);
+    }
+
+    25%, 75% {
+        transform: rotate(-6deg);
+    }
+
+    50% {
+        transform: rotate(6deg);
+    }
+}
+
+
+/* card transition */
+
+.recipient-reveal:not([hidden]) .reveal-card {
+    animation: revealCard 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+@keyframes revealCard {
+    from {
+        opacity: 0;
+        transform: scale(0.45);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .opening-stage.teasing .open-angpao img,
+    .recipient-reveal:not([hidden]) .reveal-card {
+        animation: none;
+    }
+
+}
+
+/* umuulan ng barya animation */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .coin-background .coin {
+        top: -30px;
+
+        animation: coinRain var(--fall-speed, 5s)
+            linear infinite;
+
+        animation-delay: var(--fall-delay, 0s);
+    }
+
+    .coin:nth-child(1) {
+        --fall-speed: 10s;
+        --fall-delay: -2s;
+    }
+
+    .coin:nth-child(2) {
+        --fall-speed: 10s;
+        --fall-delay: -5s;
+    }
+
+    .coin:nth-child(3) {
+        --fall-speed: 10s;
+        --fall-delay: -7s;
+    }
+
+    .coin:nth-child(4) {
+        --fall-speed: 10s;
+        --fall-delay: -9s;
+    }
+
+    .coin:nth-child(5) {
+        --fall-speed: 10s;
+        --fall-delay: -1s;
+    }
+
+    .coin:nth-child(6) {
+        --fall-speed: 10s;
+        --fall-delay: -6s;
+    }
+
+    .coin:nth-child(7) {
+        --fall-speed: 10s;
+        --fall-delay: -10s;
+    }
+
+    .coin:nth-child(8) {
+        --fall-speed: 10s;
+        --fall-delay: -8s;
+    }
+
+    .coin:nth-child(9) {
+        --fall-speed: 10s;
+        --fall-delay: -4s;
+    }
+
+    .coin:nth-child(10) {
+        --fall-speed: 10s;
+        --fall-delay: -12s;
+    }
+
+    .coin:nth-child(11) {
+    --fall-speed: 13s;
+    --fall-delay: -3s;
+    }
+
+    .coin:nth-child(12) {
+        --fall-speed: 10s;
+        --fall-delay: -6s;
+    }
+
+    .coin:nth-child(13) {
+        --fall-speed: 15s;
+        --fall-delay: -9s;
+    }
+
+    .coin:nth-child(14) {
+        --fall-speed: 11s;
+        --fall-delay: -4s;
+    }
+
+    .coin:nth-child(15) {
+        --fall-speed: 14s;
+        --fall-delay: -7s;
+    }
+
+}
+
+
+@keyframes coinRain {
+
+    0% {
+        transform: translate(0, 0) rotate(-20deg);
+    }
+
+    50% {
+        transform: translate(8px, 50dvh) rotate(80deg);
+    }
+
+    100% {
+        transform: translate(0, calc(100dvh + 60px))
+            rotate(180deg);
+    }
+
 }
