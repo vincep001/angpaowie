@@ -91,3 +91,59 @@ function flipAngpaoCard() {
 flipCard.addEventListener("click", flipAngpaoCard);
 
 flipBtn.addEventListener("click", flipAngpaoCard);
+
+
+
+
+
+
+// loading out real angpao data from backend
+
+const revealImage = document.getElementById("revealImage");
+const christmasMessage = document.getElementById("christmasMessage");
+
+async function loadAngpao() {
+
+    openAngpaoBtn.disabled = true;
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    if (!id) {
+        openHint.textContent = "Invalid angpao link.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `/api/angpaos/${encodeURIComponent(id)}`,
+            { cache: "no-store" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok") {
+            openHint.textContent =
+                data.message || "Unable to load angpao.";
+            return;
+        }
+
+        revealImage.src = data.imageUrl;
+        christmasMessage.textContent = data.message;
+
+        await revealImage.decode();
+
+        openAngpaoBtn.disabled = false;
+        openHint.textContent = "Tap twice to open";
+
+    } catch (error) {
+
+        openHint.textContent =
+            "Unable to load angpao. Please refresh the page.";
+
+    }
+
+}
+
+loadAngpao();

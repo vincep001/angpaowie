@@ -3,7 +3,7 @@
     "main": "backend/workers.js",
     "compatibility_date": "2026-12-19",
     "assets": {
-        "directory": "./public",
+        "directory": "./PUBLIC",
         "run_worker_first": ["/api/*"]
     }
 }

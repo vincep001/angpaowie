@@ -41,7 +41,8 @@
                         class="open-angpao"
                         id="openAngpaoBtn"
                         aria-label="Open angpao"
-                        aria-describedby="openHint">
+                        aria-describedby="openHint"
+                        disabled>
 
                     <img src="img-src/angpao img.png" alt="">
 
@@ -51,7 +52,7 @@
 
             </div>
 
-            <p id="openHint" aria-live="polite">Tap twice to open</p>
+            <p id="openHint" aria-live="polite">Loading your angpao...</p>
 
         </section>
 
@@ -72,9 +73,9 @@
 
                     <span class="card-face card-front" id="imageFace">
 
-                        <img src="img-src/xmasstockings.png"
-                            id="revealImage"
-                            alt="Sample Christmas image">
+                        <img id="revealImage"
+                            alt="Upload angpao image"
+                            referrerpolicy="no-referrer">
 
                     </span>
 
@@ -85,13 +86,9 @@
                         id="messageFace"
                         aria-hidden="true">
 
-                        <span class="message-title">
-                            Merry Christmas!
-                        </span>
 
                         <span id="christmasMessage"
                             class="christmas-message">
-                            Hello po! Merry Christmas and Happy New Year!
                         </span>
 
                     </span>
@@ -108,8 +105,6 @@
             <button type="button" class="flip-card-btn" id="flipBtn">
                 ⤾ Flip the card
             </button>
-
-            <small>Demo image and message only</small>
 
             <a href="index.html" class="create-own-link">
                 Want your own? Create one here →

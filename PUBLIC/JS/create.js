@@ -180,12 +180,12 @@ copyLinkBtn.addEventListener("click", async function () {
     try {
         await navigator.clipboard.writeText(shareLink);
 
-        copyStatus.textContent = "Demo link copied!";
+        copyStatus.textContent = "link copied!";
 
     } catch (error) {
 
         copyStatus.textContent =
-            "Copy this demo link: " + shareLink;
+            "Copy this link: " + shareLink;
 
     }
 
@@ -202,18 +202,16 @@ loadingOverlay.addEventListener("cancel", function (event) {
 });
 
 
-angpaoForm.addEventListener("submit", function (event) {
+angpaoForm.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    if (loadingOverlay.open) {
-        return;
-    }
+    if (loadingOverlay.open) return;
 
     const message = messageInput.value.trim();
 
     if (!message) {
-        formStatus.textContent = "Please write a short message.";
+        formStatus.textContent = "Please write a message.";
         return;
     }
 
@@ -222,25 +220,45 @@ angpaoForm.addEventListener("submit", function (event) {
         return;
     }
 
+    const formData =  new FormData();
+
+    formData.append("message", message);
+    formData.append("image", selectedImage);
+
     formStatus.textContent = "";
 
     createOverlay.close();
     loadingOverlay.showModal();
 
+    try {
+
+        const response = await fetch("/api/angpaos", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== "ok" || !data.id) {
+            throw new Error(data.message || "failed to create angpao");
+        }
+
+        const link = new URL("/open.html", window.location.origin);
+
+        link.searchParams.set("id", data.id);
+
+        loadingOverlay.close();
+        showCreatorResult(link.href);
     
-// Temporary lang
+    } catch (error) {
 
-setTimeout(function () {
+        loadingOverlay.close();
+        createOverlay.showModal();
 
-    const demoLink = new URL(
-        "open.html?demo=1",
-        window.location.href
-    ).href;
+        formStatus.textContent = 
+            "Unable to create your angpao. Please try again";
 
-    loadingOverlay.close();
-    showCreatorResult(demoLink);
-
-}, 2500);
-
+    }
 
 });
+    
