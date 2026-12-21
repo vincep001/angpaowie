@@ -4,6 +4,7 @@ const openHint = document.getElementById("openHint");
 const recipientReveal = document.getElementById("recipientReveal");
 
 let tapCount = 0;
+let isAnimating = false;
 
 
 function revealAngpao() {
@@ -18,28 +19,50 @@ function revealAngpao() {
 
 openAngpaoBtn.addEventListener("click", function () {
 
-    if (openAngpaoBtn.disabled) return;
+    if (openAngpaoBtn.disabled || isAnimating) return;
+
+    const reducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     tapCount++;
 
+
+    // 1st tapps
+
     if (tapCount === 1) {
 
-        openHint.textContent = "Tap once more to open!";
-        return;
+        if (reducedMotion) {
+            openHint.textContent = "Tap once more to open!";
+            return;
+        }
 
+        isAnimating = true;
+
+        openingStage.classList.add("teasing");
+
+        setTimeout(function () {
+
+            openingStage.classList.remove("teasing");
+
+            openHint.textContent = "Tap once more to open!";
+
+            isAnimating = false;
+
+        }, 500);
+
+        return;
     }
+
+
+    // 2nd tapps
 
     openAngpaoBtn.disabled = true;
     openHint.textContent = "Opening your angpao...";
 
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
+    if (reducedMotion) {
         revealAngpao();
         return;
-
     }
-
 
     openingStage.classList.add("shaking");
 
@@ -50,7 +73,7 @@ openAngpaoBtn.addEventListener("click", function () {
 
         setTimeout(revealAngpao, 500);
 
-    }, 650);
+    }, 800);
 
 });
 

@@ -241,6 +241,31 @@ h1, h2, h3 {
     left: 52%;
 }
 
+.coin:nth-child(11) {
+    top: 22%;
+    left: 18%;
+}
+
+.coin:nth-child(12) {
+    top: 58%;
+    left: 34%;
+}
+
+.coin:nth-child(13) {
+    top: 12%;
+    left: 45%;
+}
+
+.coin:nth-child(14) {
+    top: 78%;
+    left: 64%;
+}
+
+.coin:nth-child(15) {
+    top: 46%;
+    left: 70%;
+}
+
 
 
 /* MOBILE RESPONSIVE */
@@ -788,6 +813,7 @@ h1, h2, h3 {
 /* reveal card*/
 
 .reveal-card {
+    
     display: block;
 
     width: min(300px, 82vw);
@@ -797,6 +823,17 @@ h1, h2, h3 {
     background: none;
     border: none;
     padding: 0;
+    border-radius: 18px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.reveal-card:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.reveal-card:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
 }
 
 .card-inner {
@@ -854,7 +891,10 @@ h1, h2, h3 {
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+
+    width: 100%;
     max-width: 100%;
+    text-align: center;
     overflow-y: auto;
 }
 
