@@ -1,0 +1,5 @@
+{
+    "name": "angpaowie",
+    "main": "backend/workers.js",
+    "compatibility_date": "2026-12-19"
+}

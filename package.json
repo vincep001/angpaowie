@@ -1,0 +1,26 @@
+{
+  "name": "angpaowie",
+  "version": "1.0.0",
+  "description": "A fun and interactive Christmas web application for creating and sharing personalized digital angpaos with an unexpected pamasko twist.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincep001/angpaowie.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/vincep001/angpaowie/issues"
+  },
+  "homepage": "https://github.com/vincep001/angpaowie#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}
