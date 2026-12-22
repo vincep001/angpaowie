@@ -6,7 +6,14 @@
         "directory": "./PUBLIC",
         "run_worker_first": ["/api/*"]
     },
-    "ratelimits": [
+    
+    
+    "triggers": {
+    "crons": ["0 * * * *"]
+    },
+    
+    
+    "ratelimits": [ 
         {
             "name": "CREATE_RATE_LIMITER",
             "namespace_id": "1001",
@@ -16,4 +23,5 @@
             }
         }
     ]
+    
 }

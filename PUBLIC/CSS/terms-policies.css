@@ -1,0 +1,157 @@
+html {
+    height: auto;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.policy-page {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+
+    background-color: var(--primary-red);
+    color: var(--cream);
+    font-family: var(--font-body);
+}
+
+
+/* HEADER */
+
+.policy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    padding: 22px 6%;
+    border-bottom: 1px solid #650D1B26;
+}
+
+.back-home {
+    color: var(--maroon);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+
+/* MAIN CONTENT */
+
+.policy-container {
+    width: min(850px, 90%);
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+.policy-container h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 12px;
+}
+
+.policy-intro {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+
+/* NAVIGATION */
+
+.policy-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.policy-nav a {
+    color: var(--maroon);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+
+/* POLICY SECTIONS */
+
+.policy-section {
+    padding: 28px 0;
+    border-top: 1px solid #650D1B26;
+    scroll-margin-top: 24px;
+}
+
+.policy-section h2 {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+.policy-section h3 {
+    font-size: 19px;
+    margin: 24px 0 8px;
+}
+
+.policy-section p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.policy-section a {
+    color: var(--maroon);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+
+/* FOOTER */
+
+.policy-footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid #650D1B26;
+    font-size: 13px;
+}
+
+.policy-header .logo,
+.back-home,
+.policy-nav a,
+.policy-section a {
+    color: var(--cream);
+}
+
+.policy-header,
+.policy-section,
+.policy-footer {
+    border-color: #FFF4DF40;
+}
+
+
+
+
+
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .policy-header {
+        padding: 18px 5%;
+    }
+
+    .policy-header .logo {
+        font-size: 18px;
+    }
+
+    .policy-container {
+        padding: 32px 0;
+    }
+
+    .policy-section h2 {
+        font-size: 25px;
+    }
+}

@@ -1065,3 +1065,33 @@ h1, h2, h3 {
         animation: none;
     }
 }
+
+
+
+/* terms and policies */
+
+.terms-link {
+    position: absolute;
+    bottom: 20px;
+    right: 24px;
+
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.terms-link:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .terms-link {
+        bottom: 16px;
+        right: 16px;
+        font-size: 12px;
+    }
+}
