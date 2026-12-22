@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { createAngpao } from "./createAngpao.js";
 import { getAngpao } from "./getAngpao.js";
+import { cleanupExpiredAngpaos } from "./cleaningExpiredAngpaos.js";
 
 export default {
 async fetch(request, env) {
@@ -88,5 +89,26 @@ if (request.method === "POST" && url.pathname === "/api/angpaos") {
     return new Response("Not Found", {
     status: 404,
     });
+
+    
+
+
 },
+
+    async scheduled(controller, env) {
+        const supabase = createClient(
+            env.SUPABASE_URL,
+            env.SUPABASE_SECRET_KEY,
+            {
+                auth: {
+                    persistSession: false,
+                    autoRefreshToken: false,
+                },
+            },
+        );
+
+        const deletedCount = await cleanupExpiredAngpaos(supabase);
+
+        console.log(`Deleted ${deletedCount} expired angpaos.`);
+    },
 };
