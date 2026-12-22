@@ -36,20 +36,34 @@ async fetch(request, env) {
     }
 
     // angpao endpoint
+if (request.method === "POST" && url.pathname === "/api/angpaos") {
 
-    if (request.method === "POST" && url.pathname === "/api/angpaos") {
     try {
+
+        const ip = request.headers.get("CF-Connecting-IP")
+            || "unknown-client";
+
+        const { success } =
+            await env.CREATE_RATE_LIMITER.limit({
+                key: ip
+            });
+
+        if (!success) {
+            return Response.json({
+                status: "error",
+                message: "Too many requests. Please try again later."
+            }, { status: 429 });
+        }
+
         return await createAngpao(request, supabase);
+
     } catch {
-        return Response.json(
-        {
+        return Response.json({
             status: "error",
-            message: "Unable to create angpao.",
-        },
-        { status: 500 },
-        );
+            message: "Unable to create angpao."
+        }, { status: 500 });
     }
-    }
+}
 
     // RETRIEVE ANGPAO ENDPOINT
 
