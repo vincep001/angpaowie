@@ -894,7 +894,7 @@ h1, h2, h3 {
 
     width: 100%;
     max-width: 100%;
-    text-align: center;
+    text-align: left;
     overflow-y: auto;
 }
 
