@@ -24,6 +24,7 @@ async fetch(request, env) {
         {
             status: "error",
             message: "Database connection failed.",
+            details: error.message,
         },
         { status: 500 },
         );
