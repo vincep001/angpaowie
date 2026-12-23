@@ -6,6 +6,13 @@
         "directory": "./PUBLIC",
         "run_worker_first": ["/api/*"]
     },
+
+
+    "vars": {
+        "SUPABASE_URL": "https://ztzfvzanezjroypvobhl.supabase.com"
+    },
+
+
     
     
     "triggers": {
@@ -25,3 +32,4 @@
     ]
     
 }
+
