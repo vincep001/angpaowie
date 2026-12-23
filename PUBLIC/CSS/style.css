@@ -1095,3 +1095,83 @@ h1, h2, h3 {
         font-size: 12px;
     }
 }
+
+
+
+
+/* Image Preview Modal part */
+
+
+
+
+.card-preview-wrapper {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+}
+
+
+
+
+.expand-image-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+
+    width: 36px;
+    height: 36px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--maroon);
+    font-size: 26px;
+    cursor: pointer;
+
+    transition: transform 0.2s ease;
+}
+
+.expand-image-btn:hover {
+    transform: scale(1.15);
+}
+
+.expand-image-btn[hidden] {
+    display: none;
+}
+
+.card-front {
+    padding: 38px 14px;
+}
+
+
+.image-preview-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: fit-content;
+    max-width: 94vw;
+    max-height: 94dvh;
+
+    padding: 0;
+    background: transparent;
+    border: none;
+    overflow: hidden;
+}
+
+.image-preview-modal img {
+    display: block;
+    width: min(90vw, 760px);
+    height: auto;
+    max-height: 90dvh;
+    object-fit: contain;
+}
+
+
+
+
+.image-preview-modal::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+}

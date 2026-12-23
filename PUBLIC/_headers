@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+
+/open.html
+  X-Robots-Tag: noindex, nofollow
+
+/open
+  X-Robots-Tag: noindex, nofollow

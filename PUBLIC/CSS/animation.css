@@ -127,7 +127,7 @@
 
 /* card transition */
 
-.recipient-reveal:not([hidden]) .reveal-card {
+.recipient-reveal:not([hidden]) .card-preview-wrapper {
     animation: revealCard 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
@@ -147,7 +147,7 @@
 @media (prefers-reduced-motion: reduce) {
 
     .opening-stage.teasing .open-angpao img,
-    .recipient-reveal:not([hidden]) .reveal-card {
+    .recipient-reveal:not([hidden]) .card-preview-wrapper {
         animation: none;
     }
 
@@ -259,4 +259,40 @@
             rotate(180deg);
     }
 
+}
+
+
+/* image preview part animation */
+@media (prefers-reduced-motion: no-preference) {
+
+    .image-preview-modal[open] {
+        animation: previewEnter 0.3s ease-out both;
+    }
+
+    .image-preview-modal[open]::backdrop {
+        animation: backdropEnter 0.3s ease-out both;
+    }
+
+}
+
+@keyframes previewEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes backdropEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }

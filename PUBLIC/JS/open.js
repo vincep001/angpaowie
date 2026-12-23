@@ -87,9 +87,27 @@ const imageFace = document.getElementById("imageFace");
 const messageFace = document.getElementById("messageFace");
 
 
+
+
+
+let expandButtonTimer;
+
 function flipAngpaoCard() {
 
     const isFlipped = flipCard.classList.toggle("flipped");
+
+    clearTimeout(expandButtonTimer);
+
+    expandImageBtn.hidden = true;
+
+    if (!isFlipped) {
+        const delay = window.matchMedia(
+            "(prefers-reduced-motion: reduce)").matches ? 0 : 650;
+
+    expandButtonTimer = setTimeout(function () {
+        expandImageBtn.hidden = false;
+    }, delay);
+}
 
     flipCard.setAttribute("aria-pressed", String(isFlipped));
 
@@ -118,12 +136,34 @@ flipBtn.addEventListener("click", flipAngpaoCard);
 
 
 
-
-
-// loading out real angpao data from backend
-
 const revealImage = document.getElementById("revealImage");
 const christmasMessage = document.getElementById("christmasMessage");
+
+const expandImageBtn = document.getElementById("expandImageBtn");
+const imagePreviewModal = document.getElementById("imagePreviewModal");
+const fullSizeImage = document.getElementById("fullSizeImage");
+
+expandImageBtn.addEventListener("click", function () {
+    if (!revealImage.naturalWidth) return;
+
+    fullSizeImage.referrerPolicy = "no-referrer";
+    fullSizeImage.src = revealImage.src;
+
+    imagePreviewModal.showModal();
+});
+
+imagePreviewModal.addEventListener("click", function (event) {
+    if (event.target === imagePreviewModal) {
+        imagePreviewModal.close();
+    }
+});
+
+
+
+
+
+
+
 
 async function loadAngpao() {
 

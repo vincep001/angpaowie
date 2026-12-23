@@ -65,6 +65,7 @@
         <!-- magic part -->
 
         <section class="recipient-reveal" id="recipientReveal" hidden>
+        <div class="card-preview-wrapper">
 
             <button type="button"
                     class="reveal-card"
@@ -102,6 +103,16 @@
 
             </button>
 
+            <button type="button"
+                id="expandImageBtn"
+                class="expand-image-btn"
+                aria-label="Enlarge image"
+                title="Enlarge image">
+            ⤢
+            </button>
+
+        </div>
+
 
             <p id="cardCaption" aria-live="polite">
                 Scan to send your pamasko!
@@ -118,6 +129,13 @@
         </section>
 
     </main>
+    <dialog id="imagePreviewModal"
+            class="image-preview-modal"
+            aria-label="Enlarged image. Tap outside or press Escape to close.">
+
+        <img id="fullSizeImage" alt="Uploaded angpao image">
+
+    </dialog>
 
     <script src="JS/open.js"></script>
 
